@@ -15,11 +15,25 @@
 <div class="eyebrow">Voodoo Tech · Secure access</div><h3>Sign in to your ledger</h3>
 <p class="sub">Authorized members share one central payment database.</p>
 <form id="loginForm">
-<label for="email">Email address</label><input id="email" type="email" required autocomplete="username" placeholder="you@example.com">
+<label for="username">Username</label><input id="username" type="text" required autocomplete="username" placeholder="Your username" maxlength="32" autocapitalize="none" spellcheck="false">
 <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password">
 <button class="btn" id="loginButton" type="submit">Sign in</button>
 <p id="loginMessage" role="status" aria-live="polite" class="notice"></p>
-</form></section><div id="app" hidden>
+</form>
+<button id="openRegistration" class="btn ghost" type="button">Create member account</button>
+</section>
+<section id="register" class="panel login-panel" hidden>
+<div class="eyebrow">Voodoo Tech · Member registration</div><h3>Create your account</h3>
+<p class="sub">Choose your own username and password. Use the invitation code provided by your administrator.</p>
+<form id="registerForm">
+<label for="newUsername">Username</label><input id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,31}" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3–32 letters, numbers, _ or -">
+<label for="newPassword">Password (at least 12 characters)</label><input id="newPassword" required type="password" minlength="12" maxlength="72" autocomplete="new-password">
+<label for="confirmPassword">Confirm password</label><input id="confirmPassword" required type="password" autocomplete="new-password">
+<label for="invitationCode">Invitation code</label><input id="invitationCode" required type="password" autocomplete="off" maxlength="48">
+<button id="registerButton" class="btn" type="submit">Create account</button>
+<p id="registerMessage" role="status" aria-live="polite" class="notice"></p>
+</form><button id="backToLogin" class="btn ghost" type="button">Back to sign in</button>
+</section><div id="app" hidden>
 <section class="hero"><div class="eyebrow">Account management</div><h2 id="pageTitle">Voodoo Tech Payment Entry</h2><p id="pageSub">Enter each account’s details individually. The balance and payment deadline will be calculated for you.</p></section>
 <nav role="tablist" aria-label="Ledger pages"><button id="entryTab" role="tab" aria-controls="entry" aria-selected="true">Data entry</button><button id="recordsTab" role="tab" aria-controls="records" aria-selected="false">Records <span id="count" class="counter">0</span></button></nav>
 <section id="entry" role="tabpanel" aria-labelledby="entryTab" class="columns">
@@ -45,7 +59,11 @@
 <div class="footer"><span id="showing">0 records</span><span><span class="overdue">Amber dates</span> indicate overdue unpaid balances.</span></div><p id="recordsMessage" class="notice" aria-live="polite"></p>
 </div></section>
 </div></main>
-<footer class="shell">Voodoo Tech · Shared central database · Authorized access only. Export a CSV for an independent copy.</footer><script src="config.js?v=e728f42"></script>
+<footer class="shell">Voodoo Tech · Shared central database · Authorized access only. Export a CSV for an independent copy.</footer>
+<script>
+// Public configuration only; database secrets remain on Supabase.
+window.VOODOO_CONFIG = { url: "https://rzylbbogocdmoiujxikx.supabase.co", publishableKey: "sb_publishable_unP2IpjutRBx0yurkriZmA_g0UIzfDH" };
+</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -98,7 +116,7 @@ async function loadRecords(){
   }finally{loading=false;$('refresh').disabled=false;}
 }
 function showLogin(msg=''){
-  session=null;records=[];editing=null;$('app').hidden=true;$('login').hidden=false;$('signOut').hidden=true;
+  session=null;records=[];editing=null;$('app').hidden=true;$('register').hidden=true;$('login').hidden=false;$('signOut').hidden=true;
   resetForm();render();storageState(false,'Not connected');message('loginMessage',msg,!!msg);
 }
 function setBusy(value){busy=value;$('submit').disabled=value;$('resetButton').disabled=value;$('signOut').disabled=value;document.querySelectorAll('td.actions button').forEach(b=>b.disabled=value);}
@@ -133,13 +151,28 @@ $('entryForm').addEventListener('submit',async e=>{
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!configured)return;
   const button=$('loginButton');button.disabled=true;message('loginMessage','Connecting…');
-  try{session=await authRequest('token?grant_type=password',{email:$('email').value.trim(),password:$('password').value});$('password').value='';await loadRecords();$('login').hidden=true;$('app').hidden=false;$('signOut').hidden=false;resetForm();view('entry');}
+  try{session=await authRequest('token?grant_type=password',{email:$('username').value.trim().toLowerCase()+'@nanchon.invalid',password:$('password').value});$('password').value='';await loadRecords();$('login').hidden=true;$('app').hidden=false;$('signOut').hidden=false;resetForm();view('entry');}
   catch(err){showLogin(err.message);}finally{button.disabled=false;}
+});
+$('openRegistration').addEventListener('click',()=>{if(!configured)return;$('login').hidden=true;$('register').hidden=false;message('registerMessage','');$('newUsername').focus();});
+$('backToLogin').addEventListener('click',()=>{$('registerForm').reset();$('register').hidden=true;$('login').hidden=false;message('registerMessage','');});
+$('registerForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!configured)return;
+  const username=$('newUsername').value.trim().toLowerCase(), password=$('newPassword').value, code=$('invitationCode').value.trim().toUpperCase();
+  if(!/^[a-z0-9][a-z0-9_-]{2,31}$/.test(username)){message('registerMessage','Choose a valid username.',true);return;}
+  if(password!==$('confirmPassword').value){message('registerMessage','Passwords do not match.',true);return;}
+  if(password.length<12||new TextEncoder().encode(password).length>72){message('registerMessage','Password must be at least 12 characters and at most 72 bytes.',true);return;}
+  $('registerButton').disabled=true;$('backToLogin').disabled=true;message('registerMessage','Creating account…');
+  try{
+    const res=await fetch(base+'/functions/v1/register-member',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({username,password,code})});
+    const data=await res.json();if(!res.ok)throw Error(data.message||'Registration failed. Please try again.');
+    $('registerForm').reset();$('register').hidden=true;$('login').hidden=false;$('username').value=username;message('loginMessage','Account created. Sign in with your new password.');$('password').focus();
+  }catch(err){message('registerMessage',err.message,true);}finally{$('registerButton').disabled=false;$('backToLogin').disabled=false;}
 });
 $('signOut').addEventListener('click',async()=>{if(busy||loading)return;const old=session;showLogin();if(old)try{await fetch(base+'/auth/v1/logout',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+old.access_token}});}catch{}});
 $('refresh').addEventListener('click',async()=>{if(busy||loading)return;try{await loadRecords();message('recordsMessage','Records refreshed from the central database.');}catch(e){message('recordsMessage',e.message,true);storageState(false,'Database request failed');}});
 $('entryForm').addEventListener('input',preview);$('entryTab').addEventListener('click',()=>{if(!busy)view('entry');});$('recordsTab').addEventListener('click',()=>{if(!busy)view('records');});$('new').addEventListener('click',()=>{if(busy)return;resetForm();view('entry');$('account').focus();});$('resetButton').addEventListener('click',()=>{const wasEditing=editing!==null;resetForm();if(wasEditing)view('records');});$('search').addEventListener('input',render);$('export').addEventListener('click',exportCSV);
-showLogin();if(!configured){$('loginButton').disabled=true;message('loginMessage','Database setup required. Follow the repository README to configure the Supabase project URL and publishable key.',true);}
+showLogin();if(!configured){$('loginButton').disabled=true;$('openRegistration').disabled=true;message('loginMessage','Database setup required. Follow the repository README to configure the Supabase project URL and publishable key.',true);}
 </script>
 </body>
 </html>
