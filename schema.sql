@@ -1,0 +1,63 @@
+-- Voodoo Tech Bench: central PostgreSQL schema for a NEW Supabase project.
+-- Run in SQL Editor as the database owner. No public data access.
+begin;
+create table public.ledger_members (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+alter table public.ledger_members enable row level security;
+revoke all on public.ledger_members from anon, authenticated;
+grant select on public.ledger_members to authenticated;
+create policy "Members may see own membership" on public.ledger_members
+  for select to authenticated using (user_id = (select auth.uid()));
+create table public.payment_records (
+  id uuid primary key default gen_random_uuid(),
+  date date not null check (date between date '1900-01-01' and date '9999-12-24'),
+  account text not null check (length(btrim(account)) between 1 and 200),
+  cost bigint not null check (cost between 0 and 999999999900),
+  paid bigint not null check (paid between 0 and 999999999900),
+  affiliation text not null check (affiliation in (
+    'Voodoo Boys',
+    'Maelstrom',
+    'Valentinos',
+    'Dyngos',
+    'Tyger Claws',
+    'Arasaka',
+    'Militech',
+    'Aldecaldos',
+    'The Mox',
+    'Scavengers',
+    'Dogtown Conglomerate',
+    'Wraiths',
+    'Sixth Street',
+    'NCPD',
+    'Trauma',
+    'Netwatch',
+    'Edgerunners Inc',
+    'Lazarus Military Ops',
+    'FIA',
+    'Cyburai',
+    'Barghest',
+    'Bakkers',
+    'K9s',
+    'Resonance'
+  )),
+  owed bigint generated always as (cost - paid) stored,
+  due_date date generated always as (date + 7) stored,
+  created_at timestamptz not null default now()
+);
+create index payment_records_created_idx on public.payment_records(created_at desc,id desc);
+alter table public.payment_records enable row level security;
+revoke all on public.payment_records from anon, authenticated;
+grant select, delete on public.payment_records to authenticated;
+grant insert (date,account,cost,paid,affiliation), update (date,account,cost,paid,affiliation) on public.payment_records to authenticated;
+create policy "Only authorized ledger members may work with records" on public.payment_records
+  for all to authenticated
+  using (exists (select 1 from public.ledger_members where user_id = (select auth.uid())))
+  with check (exists (select 1 from public.ledger_members where user_id = (select auth.uid())));
+commit;
+
+-- After creating each user in Authentication > Users, grant access using
+-- their exact UUID. Run the following as database owner after replacing the UUID:
+-- insert into public.ledger_members (user_id) values ('00000000-0000-0000-0000-000000000000');
+-- To revoke access, delete their membership (not the accounting records):
+-- delete from public.ledger_members where user_id = '00000000-0000-0000-0000-000000000000';

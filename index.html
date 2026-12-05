@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voodoo Tech Bench</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#181818;--panel2:#232323;--line:#bcbcbc;--text:#ffffff;--muted:#dbdbdb;--accent:#e4bd63;--ink:#17130b;--warn:#ffce76;--danger:#ffaaaa;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#292929 0,transparent 45%),var(--bg);color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{border-bottom:1px solid var(--line);background:#111111e8}.shell{max-width:1180px;margin:auto;padding:0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:#39301b;color:var(--accent)}h1,h2,h3,p{margin:0}.brand h1{font-size:20px;letter-spacing:-.5px}.muted{color:var(--muted);font-size:14px}.status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}.dot{height:8px;width:8px;border-radius:50%;background:var(--accent)}.dot.bad{background:var(--warn)}main.shell{padding-top:36px;padding-bottom:40px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:var(--accent);margin-bottom:7px}.hero h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1.5px;line-height:1.15}.hero p{margin-top:9px;color:var(--muted)}nav{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:30px 0 24px}nav button{background:none;border:0;color:var(--muted);padding:12px 18px;border-bottom:3px solid transparent;display:flex;gap:9px;align-items:center;font-weight:600}nav button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}.counter{font-size:12px;background:var(--panel2);padding:2px 7px;border-radius:12px}.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px}.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}.panel h3{font-size:20px;letter-spacing:-.4px}.panel .sub{font-size:14px;color:var(--muted);margin-top:4px;margin-bottom:22px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}.full{grid-column:1/-1}label{display:block;margin-bottom:7px;font-weight:600;font-size:14px}input,select{width:100%;background:#101010;border:1px solid #d5d5d5;color:var(--text);border-radius:9px;padding:12px;min-width:0;min-height:48px}input::placeholder,select:invalid{color:#b5b5b5}select option{color:var(--text)}input[type=date]{color-scheme:dark}.money{position:relative}.money span{position:absolute;left:13px;top:12px;color:var(--muted)}.money input{padding-left:29px}.buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px}.btn{border:1px solid transparent;border-radius:9px;padding:11px 16px;font-weight:700;background:var(--accent);color:var(--ink)}.btn:hover{filter:brightness(1.08)}.secondary{background:var(--panel2);color:var(--text);border-color:var(--line)}.ghost{background:transparent;color:var(--muted);border-color:var(--line)}.danger{color:var(--danger)}.preview{background:linear-gradient(140deg,#252525,#101010)}.metric{margin:17px 0;padding:16px 0;border-bottom:1px solid var(--line)}.metric .value{display:block;font-size:34px;line-height:1.2;letter-spacing:-1px;font-weight:700;color:var(--accent);overflow-wrap:anywhere}.metric .date{font-size:24px}.hint{font-size:13px;color:var(--muted);margin-top:7px}.note{border-left:3px solid var(--accent);padding:10px 12px;color:var(--muted);font-size:14px;background:#1c1911;border-radius:0 6px 6px 0}.notice{margin-top:15px;color:var(--accent);font-size:14px;min-height:21px}.notice.error{color:var(--danger)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.stat strong{display:block;font-size:clamp(21px,3vw,28px);letter-spacing:-.6px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}.stat:last-child strong{color:var(--accent)}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0}.search{max-width:340px;flex:1 1 230px}.toolbar .buttons{margin:0}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px;min-width:850px;text-align:left}th{background:#232323;color:var(--muted);font-size:12px;letter-spacing:.4px;text-transform:uppercase;padding:13px 12px;white-space:nowrap}td{padding:14px 12px;border-top:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere;max-width:240px}td.numeric,th.numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.due{white-space:nowrap}td.actions{white-space:nowrap}tr:hover td{background:#292929}.mini{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px;margin-right:5px}.mini.danger{color:var(--danger)}.overdue{color:var(--warn)}.paid{color:var(--accent)}.empty{text-align:center;padding:48px 15px;color:var(--muted)}.empty strong{display:block;font-size:18px;color:var(--text);margin-bottom:5px}.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-top:15px;color:var(--muted);font-size:13px}footer{font-size:13px;color:var(--muted);padding:10px 0 25px}.hidden,[hidden]{display:none!important}@media(max-width:720px){.shell{padding-left:15px;padding-right:15px}.top{gap:10px}.status{max-width:125px}.columns{grid-template-columns:1fr}.panel{padding:18px}.stats{grid-template-columns:1fr 1fr}.formgrid{gap:15px 12px}.hero h2{letter-spacing:-.8px}}@media(max-width:380px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.status{display:none}}
+.login-panel{max-width:460px;margin:0 auto 24px}.login-panel input{margin-bottom:16px}.login-panel .btn{width:100%}.login-panel .eyebrow{margin-bottom:14px}.signed-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.btn:disabled,.mini:disabled{opacity:.5;cursor:not-allowed}.gold{color:var(--accent)}.status .dot{flex-shrink:0}@media(max-width:600px){.signed-in{gap:5px}.signed-in .btn{font-size:12px;padding:7px}.top .brand h1{font-size:18px}}</style>
+</head>
+<body>
+<header><div class="shell top"><div class="brand"><div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M14 15h2M8 18h3"/></svg></div><div><h1>Voodoo Tech Bench</h1><div class="muted">Payment records manager</div></div></div><div class="signed-in"><div class="status"><span id="storageDot" class="dot"></span><span id="storageStatus">Connect to central database</span></div><button id="signOut" class="btn ghost" hidden>Sign out</button></div></div></header>
+<main class="shell">
+<section id="login" class="panel login-panel">
+<div class="eyebrow">Voodoo Tech · Secure access</div><h3>Sign in to your ledger</h3>
+<p class="sub">Authorized members share one central payment database.</p>
+<form id="loginForm">
+<label for="email">Email address</label><input id="email" type="email" required autocomplete="username" placeholder="you@example.com">
+<label for="password">Password</label><input id="password" type="password" required autocomplete="current-password">
+<button class="btn" id="loginButton" type="submit">Sign in</button>
+<p id="loginMessage" role="status" aria-live="polite" class="notice"></p>
+</form></section><div id="app" hidden>
+<section class="hero"><div class="eyebrow">Account management</div><h2 id="pageTitle">Voodoo Tech Payment Entry</h2><p id="pageSub">Enter each account’s details individually. The balance and payment deadline will be calculated for you.</p></section>
+<nav role="tablist" aria-label="Ledger pages"><button id="entryTab" role="tab" aria-controls="entry" aria-selected="true">Data entry</button><button id="recordsTab" role="tab" aria-controls="records" aria-selected="false">Records <span id="count" class="counter">0</span></button></nav>
+<section id="entry" role="tabpanel" aria-labelledby="entryTab" class="columns">
+<div class="panel"><h3 id="formTitle">Payment details</h3><p class="sub">All five fields are required.</p>
+<form id="entryForm">
+<div class="formgrid">
+<div><label for="date">Date</label><input id="date" required type="date" min="1900-01-01" max="9999-12-24"></div>
+<div><label for="account">Account</label><input id="account" required placeholder="Account name" maxlength="200"></div>
+<div><label for="cost">Cost</label><div class="money"><span>$</span><input id="cost" type="number" inputmode="decimal" required min="0" max="9999999999" step="0.01" placeholder="0.00"></div></div>
+<div><label for="paid">Amount paid</label><div class="money"><span>$</span><input id="paid" type="number" inputmode="decimal" required min="0" max="9999999999" step="0.01" placeholder="0.00"></div></div>
+<div class="full"><label for="affiliation">Affiliation</label><select id="affiliation" required><option value="" selected disabled>Select group</option><option value="Voodoo Boys">Voodoo Boys</option><option value="Maelstrom">Maelstrom</option><option value="Valentinos">Valentinos</option><option value="Dyngos">Dyngos</option><option value="Tyger Claws">Tyger Claws</option><option value="Arasaka">Arasaka</option><option value="Militech">Militech</option><option value="Aldecaldos">Aldecaldos</option><option value="The Mox">The Mox</option><option value="Scavengers">Scavengers</option><option value="Dogtown Conglomerate">Dogtown Conglomerate</option><option value="Wraiths">Wraiths</option><option value="Sixth Street">Sixth Street</option><option value="NCPD">NCPD</option><option value="Trauma">Trauma</option><option value="Netwatch">Netwatch</option><option value="Edgerunners Inc">Edgerunners Inc</option><option value="Lazarus Military Ops">Lazarus Military Ops</option><option value="FIA">FIA</option><option value="Cyburai">Cyburai</option><option value="Barghest">Barghest</option><option value="Bakkers">Bakkers</option><option value="K9s">K9s</option><option value="Resonance">Resonance</option></select></div>
+</div>
+<div class="buttons"><button class="btn" id="submit" type="submit">Save record</button><button class="btn ghost" id="reset" type="button">Clear form</button></div>
+<div id="message" role="status" aria-live="polite" class="notice"></div>
+</form></div>
+<aside class="panel preview"><div class="eyebrow">Calculated automatically</div><h3>Record preview</h3><div class="metric"><span class="muted">Amount owed</span><strong class="value" id="owedPreview">—</strong><p class="hint">Cost − amount paid</p></div><div class="metric"><span class="muted">Date payment is owed by</span><strong class="value date" id="duePreview">—</strong><p class="hint">Entry date + 7 calendar days</p></div><p class="note">The calculated fields are saved with the record. Negative balances indicate overpayment.</p></aside>
+</section>
+<section id="records" role="tabpanel" aria-labelledby="recordsTab" hidden>
+<div class="stats"><div class="stat"><small>Records</small><strong id="totalCount">0</strong></div><div class="stat"><small>Total cost</small><strong id="totalCost">$0.00</strong></div><div class="stat"><small>Total paid</small><strong id="totalPaid">$0.00</strong></div><div class="stat"><small>Outstanding balance</small><strong id="totalOwed">$0.00</strong></div></div>
+<div class="panel"><h3>Voodoo Payment Records</h3><p class="muted">New entries appear at the top. Edit or delete individual records as needed.</p>
+<div class="toolbar"><input class="search" type="search" id="search" aria-label="Search records" placeholder="Search account or affiliation…"><div class="buttons"><button class="btn secondary" id="refresh" type="button">Refresh</button><button class="btn secondary" id="export" type="button">Export CSV</button><button class="btn" id="new" type="button">+ New record</button></div></div>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Account</th><th class="numeric">Cost</th><th class="numeric">Amount paid</th><th>Affiliation</th><th class="numeric">Amount owed</th><th>Payment due by</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty"><strong>No records yet</strong><span>Save a payment on the data entry page to get started.</span></div></div>
+<div class="footer"><span id="showing">0 records</span><span><span class="overdue">Amber dates</span> indicate overdue unpaid balances.</span></div><p id="recordsMessage" class="notice" aria-live="polite"></p>
+</div></section>
+</div></main>
+<footer class="shell">Voodoo Tech · Shared central database · Authorized access only. Export a CSV for an independent copy.</footer>
+<script src="config.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const money=cents=>currency.format(cents/100);
+function toCents(value){if(value.trim()==='')return null;const amount=Number(value);return Number.isFinite(amount)&&amount>=0&&amount<=9999999999?Math.round(amount*100):null;}
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function due(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';const d=new Date(date+'T00:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==date)return '';d.setUTCDate(d.getUTCDate()+7);return d.toISOString().slice(0,10);}
+function dateLabel(date){if(!date)return '—';return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));}
+function balance(r){return r.owed??(r.cost-r.paid);}
+function validRecord(r){return r&&typeof r.id==='string'&&typeof r.account==='string'&&typeof r.affiliation==='string'&&Number.isSafeInteger(r.cost)&&r.cost>=0&&Number.isSafeInteger(r.paid)&&r.paid>=0&&typeof r.date==='string'&&!!due(r.date);}
+let records=[],editing=null,session=null,busy=false,refreshing=null,loading=false;
+const config=window.VOODOO_CONFIG||{};
+const base=(config.url||'').replace(/\/$/,'');
+const key=config.publishableKey||'';
+const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(base)&&key.startsWith('sb_publishable_');
+function storageState(connected,label){$('storageDot').classList.toggle('bad',!connected);$('storageStatus').textContent=label;}
+async function authRequest(path,body){
+  const res=await fetch(base+'/auth/v1/'+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!res.ok)throw Error('Could not sign in or renew session. Check your credentials and try again.');
+  const data=await res.json();
+  if(!data.access_token||!data.refresh_token)throw Error('Authentication response was incomplete.');
+  return {...data,expiresAt:Date.now()+Number(data.expires_in||3600)*1000};
+}
+async function sessionToken(){
+  if(!session)throw Error('Please sign in again.');
+  if(session.expiresAt>Date.now()+60000)return session.access_token;
+  if(!refreshing){const old=session;refreshing=authRequest('token?grant_type=refresh_token',{refresh_token:old.refresh_token}).then(next=>{if(session!==old)throw Error('Session changed. Sign in again.');session=next;return next.access_token;}).finally(()=>{refreshing=null;});}
+  return refreshing;
+}
+async function api(path,method='GET',body,extra={}){
+  const token=await sessionToken();
+  const res=await fetch(base+'/rest/v1/'+path,{method,headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json',...extra},...(body===undefined?{}:{body:JSON.stringify(body)})});
+  if(!res.ok){if(res.status===401||res.status===403)throw Error('Access denied. Confirm your account is authorized or sign in again.');throw Error('Database request failed ('+res.status+'). Please retry.');}
+  return res.status===204?null:res.json();
+}
+async function loadRecords(){
+  if(loading)return;loading=true;$('refresh').disabled=true;
+  try{
+    const members=await api('ledger_members?select=user_id&limit=1');
+    if(!members.length)throw Error('Your account has not been authorized for this ledger. Contact the administrator.');
+    const all=[];const pageSize=500;
+    for(let offset=0;;offset+=pageSize){
+      const page=await api('payment_records?select=id,date,account,cost,paid,affiliation,owed,due_date&order=created_at.desc,id.desc&offset='+offset+'&limit='+pageSize);
+      all.push(...page);
+      if(page.length<pageSize)break;
+    }
+    if(!all.every(validRecord))throw Error('The database returned invalid records.');
+    records=all;render();storageState(true,'Central database connected');
+  }finally{loading=false;$('refresh').disabled=false;}
+}
+function showLogin(msg=''){
+  session=null;records=[];editing=null;$('app').hidden=true;$('login').hidden=false;$('signOut').hidden=true;
+  resetForm();render();storageState(false,'Not connected');message('loginMessage',msg,!!msg);
+}
+function setBusy(value){busy=value;$('submit').disabled=value;$('reset').disabled=value;$('signOut').disabled=value;document.querySelectorAll('td.actions button').forEach(b=>b.disabled=value);}
+function message(target,msg,error=false){$(target).textContent=msg;$(target).classList.toggle('error',error);}
+function view(name){const isEntry=name==='entry';$('entry').hidden=!isEntry;$('records').hidden=isEntry;$('entryTab').setAttribute('aria-selected',String(isEntry));$('recordsTab').setAttribute('aria-selected',String(!isEntry));$('pageTitle').textContent=isEntry?(editing?'Edit payment record':'Voodoo Tech Payment Entry'):'Voodoo Tech Bench Records';$('pageSub').textContent=isEntry?'Enter each account’s details individually. The balance and payment deadline will be calculated for you.':'Review accounts, track balances and export your ledger.';if(!isEntry)render();}
+function preview(){const cost=toCents($('cost').value),paid=toCents($('paid').value);$('owedPreview').textContent=cost===null||paid===null?'—':money(cost-paid);$('duePreview').textContent=dateLabel(due($('date').value));}
+function resetForm(){editing=null;$('entryForm').reset();$('date').value=today();$('formTitle').textContent='Payment details';$('submit').textContent='Save record';$('reset').textContent='Clear form';message('message','');preview();}
+function makeCell(tr,value,cls=''){const td=document.createElement('td');td.textContent=value;td.className=cls;tr.append(td);return td;}
+function action(text,cls,handler,aria){const b=document.createElement('button');b.type='button';b.disabled=busy;b.className='mini '+cls;b.textContent=text;b.setAttribute('aria-label',aria);b.addEventListener('click',handler);return b;}
+function render(){const query=$('search').value.trim().toLowerCase();const filtered=records.filter(r=>[r.account,r.affiliation,r.date].some(x=>x.toLowerCase().includes(query)));$('count').textContent=records.length;$('totalCount').textContent=records.length;$('totalCost').textContent=money(records.reduce((sum,r)=>sum+r.cost,0));$('totalPaid').textContent=money(records.reduce((sum,r)=>sum+r.paid,0));$('totalOwed').textContent=money(records.reduce((sum,r)=>sum+Math.max(0,balance(r)),0));$('rows').replaceChildren();for(const r of filtered){const tr=document.createElement('tr');makeCell(tr,dateLabel(r.date));makeCell(tr,r.account);makeCell(tr,money(r.cost),'numeric');makeCell(tr,money(r.paid),'numeric');makeCell(tr,r.affiliation);makeCell(tr,money(balance(r)),'numeric '+(balance(r)<=0?'paid':''));makeCell(tr,dateLabel(r.due_date||due(r.date)),'due '+(balance(r)>0&&(r.due_date||due(r.date))<today()?'overdue':''));const td=makeCell(tr,'','actions');td.append(action('Edit','',()=>edit(r.id),'Edit '+r.account),action('Delete','danger',()=>remove(r.id),'Delete '+r.account));$('rows').append(tr);}
+$('empty').hidden=filtered.length>0;$('empty').querySelector('strong').textContent=records.length?'No matching records':'No records yet';$('empty').querySelector('span').textContent=records.length?'Try a different search.':'Save a payment on the data entry page to get started.';$('showing').textContent=filtered.length+' of '+records.length+' records';}
+function edit(id){const r=records.find(x=>x.id===id);if(!r)return;editing=id;$('date').value=r.date;$('account').value=r.account;$('cost').value=(r.cost/100).toFixed(2);$('paid').value=(r.paid/100).toFixed(2);$('affiliation').value=r.affiliation;$('formTitle').textContent='Edit payment details';$('submit').textContent='Update record';$('reset').textContent='Cancel edit';message('message','');preview();view('entry');$('account').focus();}
+async function remove(id){if(busy||loading)return;const r=records.find(x=>x.id===id);if(!r||!confirm('Delete the record for '+r.account+' from the shared database? This cannot be undone.'))return;
+  setBusy(true);try{const affected=await api('payment_records?id=eq.'+encodeURIComponent(id),'DELETE',undefined,{Prefer:'return=representation'});if(!affected||!affected.length)throw Error('Record no longer exists or access was denied.');
+  records=records.filter(x=>x.id!==id);if(editing===id)resetForm();render();message('recordsMessage','Record deleted from the central database.');}
+  catch(e){message('recordsMessage',e.message,true);storageState(false,'Database request failed');}finally{setBusy(false);}}
+function csvCell(value){let s=String(value);if(/^[\s]*[=+@-]/.test(s)&&!/^[-+]?\d+(\.\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+function exportCSV(){const table=[['Date','Account','Cost','Amount Paid','Affiliation','Amount Owed','Date Payment Is Owed By'],...records.map(r=>[r.date,r.account,(r.cost/100).toFixed(2),(r.paid/100).toFixed(2),r.affiliation,(balance(r)/100).toFixed(2),r.due_date||due(r.date)])];const blob=new Blob(['\uFEFF'+table.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='payment-records-'+today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('entryForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||loading)return;
+  const date=$('date').value,account=$('account').value.trim(),affiliation=$('affiliation').value,cost=toCents($('cost').value),paid=toCents($('paid').value);
+  if(!account||!affiliation||!due(date)||cost===null||paid===null){message('message','Please enter valid values in all five fields.',true);return;}
+  const id=editing;const record={date,account,cost,paid,affiliation};setBusy(true);
+  try{
+    const saved=id?await api('payment_records?id=eq.'+encodeURIComponent(id),'PATCH',record,{Prefer:'return=representation'}):await api('payment_records','POST',record,{Prefer:'return=representation'});
+    if(!saved||!saved.length)throw Error('No record was saved. Check your access or refresh.');
+    const row=saved[0];records=id?records.map(r=>r.id===id?row:r):[row,...records];resetForm();render();storageState(true,'Central database connected');
+    if(id){view('records');message('recordsMessage','Record updated in the shared database.');}
+    else message('message','Record saved to the shared database.');
+  }catch(err){message('message',err.message,true);storageState(false,'Database request failed');}finally{setBusy(false);}
+});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!configured)return;
+  const button=$('loginButton');button.disabled=true;message('loginMessage','Connecting…');
+  try{session=await authRequest('token?grant_type=password',{email:$('email').value.trim(),password:$('password').value});$('password').value='';await loadRecords();$('login').hidden=true;$('app').hidden=false;$('signOut').hidden=false;resetForm();view('entry');}
+  catch(err){showLogin(err.message);}finally{button.disabled=false;}
+});
+$('signOut').addEventListener('click',async()=>{if(busy||loading)return;const old=session;showLogin();if(old)try{await fetch(base+'/auth/v1/logout',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+old.access_token}});}catch{}});
+$('refresh').addEventListener('click',async()=>{if(busy||loading)return;try{await loadRecords();message('recordsMessage','Records refreshed from the central database.');}catch(e){message('recordsMessage',e.message,true);storageState(false,'Database request failed');}});
+$('entryForm').addEventListener('input',preview);$('entryTab').addEventListener('click',()=>{if(!busy)view('entry');});$('recordsTab').addEventListener('click',()=>{if(!busy)view('records');});$('new').addEventListener('click',()=>{if(busy)return;resetForm();view('entry');$('account').focus();});$('reset').addEventListener('click',()=>{const wasEditing=editing!==null;resetForm();if(wasEditing)view('records');});$('search').addEventListener('input',render);$('export').addEventListener('click',exportCSV);
+showLogin();if(!configured){$('loginButton').disabled=true;message('loginMessage','Database setup required. Follow the repository README to configure the Supabase project URL and publishable key.',true);}
+</script>
+</body>
+</html>
