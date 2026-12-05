@@ -1,6 +1,5 @@
-// Replace both placeholders with your project's public connection details.
-// Never put a service-role key, secret key, or database password here.
+// Public Supabase connection only. Never add secret or service-role keys.
 window.VOODOO_CONFIG = {
-  url: "https://YOUR-PROJECT.supabase.co",
-  publishableKey: "YOUR-PUBLISHABLE-KEY"
+  url: "https://rzylbbogocdmoiujxikx.supabase.co",
+  publishableKey: "sb_publishable_unP2IpjutRBx0yurkriZmA_g0UIzfDH"
 };
