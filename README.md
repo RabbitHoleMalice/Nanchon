@@ -1,5 +1,5 @@
 # Nanchon
 
-Voodoo Tech Records
+Voodoo Business Ledger and records manager
 
 In-game creator: **jⒶ883rw0c|**
