@@ -1,6 +1,6 @@
-# Voodoo Tech Bench
+# Voodoo Business Ledger
 
-A black, charcoal, white and gold payment ledger with a shared PostgreSQL database. The frontend is a static GitHub Pages site; Supabase supplies the central database and login service. There is no browser-local payment storage, and no secret key is included.
+A dark green, mint and cyan business ledger with a shared PostgreSQL database. The frontend is a static GitHub Pages site; Supabase supplies the central database and login service. There is no browser-local payment storage, and no secret key is included.
 
 ## Set up the shared database
 
@@ -19,7 +19,7 @@ A black, charcoal, white and gold payment ledger with a shared PostgreSQL databa
 
 ## Publish through GitHub Pages
 
-1. Use the existing private repository **RabbitHoleMalice/Nanchon**.
+1. Use the existing public repository **RabbitHoleMalice/Nanchon**.
 2. Confirm that `index.html`, `config.js`, `schema.sql`, `SETUP.md`, and `.nojekyll` are in the root of the main branch.
 3. In the repository's Settings > Pages, choose **Deploy from a branch**, then `main` and `/ (root)`. Save. GitHub will display the live site URL after deployment.
 4. Open that URL, sign in with a Supabase user authorized in step 4 above, and submit a test payment record. Open the same URL in another browser and sign in as another authorized user. Both should see the same row. Delete the test row when done.
