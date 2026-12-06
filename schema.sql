@@ -1,4 +1,4 @@
--- Voodoo Tech Bench: central PostgreSQL schema for a NEW Supabase project.
+-- Voodoo Business Ledger: central PostgreSQL schema for a NEW Supabase project.
 -- Run in SQL Editor as the database owner. No public data access.
 begin;
 create table public.ledger_members (
