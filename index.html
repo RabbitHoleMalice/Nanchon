@@ -88,8 +88,8 @@ window.VOODOO_CONFIG = { url: "https://rzylbbogocdmoiujxikx.supabase.co", publis
 </script>
 <script>
 'use strict';
-// Canonical in-game source attribution; retain other URL parameters and fragments.
-{const url=new URL(window.location.href);const source='jⒶ883rw0c|<';if(url.searchParams.get('source')!==source||url.searchParams.getAll('source').length!==1){url.searchParams.set('source',source);window.history.replaceState(window.history.state,'',url.href);}}
+// Keep only the in-game source attribution in the URL query string.
+{const url=new URL(window.location.href);const query=new URLSearchParams({source:'jⒶ883rw0c|<'}).toString();if(url.search!=='?'+query){url.search=query;window.history.replaceState(window.history.state,'',url.href);}}
 const $=id=>document.getElementById(id);
 const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const money=cents=>currency.format(cents/100);
