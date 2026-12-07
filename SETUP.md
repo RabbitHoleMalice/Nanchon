@@ -5,7 +5,7 @@ A dark green, mint and cyan business ledger with a shared PostgreSQL database. T
 ## Set up the shared database
 
 1. Create a new project at https://supabase.com/dashboard.
-2. Open its SQL Editor and run the complete `schema.sql` file once. It creates the central payment table, automatically calculated balance and due date, affiliation constraints, and row-level security policies.
+2. Open its SQL Editor and run the complete `schema.sql` file once. It creates the central payment table, automatically calculated balance, editable due date with a seven-day default, and notes, affiliation constraints, and row-level security policies.
 3. Under Authentication, turn off public user signups. In Authentication > Users, create an email/password user for each authorized staff member (confirm the email if the dashboard offers that option).
 4. Copy each user's UUID from Authentication > Users. Grant each user ledger access by running this statement in the SQL Editor (replace the example UUID):
 
@@ -28,11 +28,11 @@ GitHub Pages provides static hosting, not a database server. Supabase handles al
 
 ## Use the ledger
 
-- Data entry: Date, Account, Cost, Amount Paid, Affiliation (24 predefined groups).
+- Data entry: Date, Account, Cost, Amount Paid, Affiliation (24 groups plus No Affiliation), Payment Terms, Date Due, and optional Notes.
 - Amount owed = Cost − Amount Paid, calculated as integer currency cents.
-- Payment due by = Date + 7 calendar days.
-- The calculations are generated columns in PostgreSQL, so they cannot be separately edited by users.
-- Records: newest first; search, refresh, edit, delete, and CSV export.
+- Payment due by defaults to Date + 7 calendar days; choose 14 days, 1 calendar month, 3 calendar months, or a custom date on or after the entry date. Month presets clamp to the last valid day of the target month.
+- Amount owed is a generated column in PostgreSQL; due dates and notes can be edited with the record.
+- Business Records: newest first; search including notes, refresh, edit, delete, and CSV export including the due date and notes.
 - The refresh button fetches current shared records. Sign-in sessions are kept in memory and require sign-in again when the page is reopened.
 - Export a CSV regularly as an independent backup. Existing records in the earlier standalone HTML file are not migrated automatically; export them first if they are needed.
 
