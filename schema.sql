@@ -39,17 +39,22 @@ create table public.payment_records (
     'Barghest',
     'Bakkers',
     'K9s',
-    'Resonance'
+    'Resonance',
+    'No Affiliation'
   )),
   owed bigint generated always as (cost - paid) stored,
-  due_date date generated always as (date + 7) stored,
+  due_date date not null check (due_date between date and date '9999-12-31'),
+  notes text not null default '' check (char_length(notes) <= 4000),
   created_at timestamptz not null default now()
 );
+create function public.payment_records_default_due_date() returns trigger language plpgsql security invoker set search_path = '' as $ begin if new.due_date is null then new.due_date := new.date + 7; end if; return new; end; $;
+revoke all on function public.payment_records_default_due_date() from public;
+create trigger payment_records_default_due_date before insert or update on public.payment_records for each row execute function public.payment_records_default_due_date();
 create index payment_records_created_idx on public.payment_records(created_at desc,id desc);
 alter table public.payment_records enable row level security;
 revoke all on public.payment_records from anon, authenticated;
 grant select, delete on public.payment_records to authenticated;
-grant insert (date,account,cost,paid,affiliation), update (date,account,cost,paid,affiliation) on public.payment_records to authenticated;
+grant insert (date,account,cost,paid,affiliation,due_date,notes), update (date,account,cost,paid,affiliation,due_date,notes) on public.payment_records to authenticated;
 create policy "Only authorized ledger members may work with records" on public.payment_records
   for all to authenticated
   using (exists (select 1 from public.ledger_members where user_id = (select auth.uid())))
