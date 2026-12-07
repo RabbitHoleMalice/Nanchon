@@ -13,6 +13,8 @@ create table public.payment_records (
   id uuid primary key default gen_random_uuid(),
   date date not null check (date between date '1900-01-01' and date '9999-12-24'),
   account text not null check (length(btrim(account)) between 1 and 200),
+  direction text not null default 'incoming' check (direction in ('incoming','outgoing')),
+  property text not null default 'n/a' check (char_length(btrim(property)) between 1 and 200),
   cost bigint not null check (cost between 0 and 999999999900),
   paid bigint not null check (paid between 0 and 999999999900),
   affiliation text not null check (affiliation in (
@@ -54,7 +56,7 @@ create index payment_records_created_idx on public.payment_records(created_at de
 alter table public.payment_records enable row level security;
 revoke all on public.payment_records from anon, authenticated;
 grant select, delete on public.payment_records to authenticated;
-grant insert (date,account,cost,paid,affiliation,due_date,notes), update (date,account,cost,paid,affiliation,due_date,notes) on public.payment_records to authenticated;
+grant insert (date,account,cost,paid,affiliation,due_date,notes,direction,property), update (date,account,cost,paid,affiliation,due_date,notes,direction,property) on public.payment_records to authenticated;
 create policy "Only authorized ledger members may work with records" on public.payment_records
   for all to authenticated
   using (exists (select 1 from public.ledger_members where user_id = (select auth.uid())))
