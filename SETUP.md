@@ -28,11 +28,11 @@ GitHub Pages provides static hosting, not a database server. Supabase handles al
 
 ## Use the ledger
 
-- Data entry: Date, Account, Cost, Amount Paid, Affiliation (24 groups plus No Affiliation), Payment Terms, Date Due, and optional Notes.
-- Amount owed = Cost − Amount Paid, calculated as integer currency cents.
+- Data entry: Incoming or Outgoing, Date, Account, Property (defaults to n/a), Cost, Amount Paid, Affiliation (24 groups plus No Affiliation), Payment Terms, Date Due, and optional Notes.
+- Amount owed = Cost − Amount Paid, calculated as integer currency cents. Incoming means we charge and receive payment; Outgoing means we agree to pay and make payment.
 - Payment due by defaults to Date + 7 calendar days; choose 14 days, 1 calendar month, 3 calendar months, or a custom date on or after the entry date. Month presets clamp to the last valid day of the target month.
 - Amount owed is a generated column in PostgreSQL; due dates and notes can be edited with the record.
-- Business Records: newest first; search including notes, refresh, edit, delete, and CSV export including the due date and notes.
+- Business Records: newest first; search including direction, property and notes; refresh, edit, delete, and CSV export including direction, property, due date, signed cash impact and notes. The organization ledger balance is actual incoming payments received minus actual outgoing payments made, with outstanding incoming and outgoing obligations shown separately.
 - The refresh button fetches current shared records. Sign-in sessions are kept in memory and require sign-in again when the page is reopened.
 - Export a CSV regularly as an independent backup. Existing records in the earlier standalone HTML file are not migrated automatically; export them first if they are needed.
 
