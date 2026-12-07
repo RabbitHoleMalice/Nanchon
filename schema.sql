@@ -47,7 +47,7 @@ create table public.payment_records (
   notes text not null default '' check (char_length(notes) <= 4000),
   created_at timestamptz not null default now()
 );
-create function public.payment_records_default_due_date() returns trigger language plpgsql security invoker set search_path = '' as $ begin if new.due_date is null then new.due_date := new.date + 7; end if; return new; end; $;
+create function public.payment_records_default_due_date() returns trigger language plpgsql security invoker set search_path = '' as $ begin if new.due_date is null then new.due_date := new.date + 7; end if; return new; end; $$;
 revoke all on function public.payment_records_default_due_date() from public;
 create trigger payment_records_default_due_date before insert or update on public.payment_records for each row execute function public.payment_records_default_due_date();
 create index payment_records_created_idx on public.payment_records(created_at desc,id desc);
