@@ -74,6 +74,11 @@ main.shell:has(#app:not([hidden]) #records:not([hidden])){max-width:none;width:1
 nav{flex-wrap:wrap}
 @media(max-width:720px){#bank .bank-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}#bank .bank-name{grid-column:1/-1}#bank .bank-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#bank .bank-stats .stat:last-child{grid-column:1/-1}#bank table,#bank tbody{display:block;width:100%}#bank thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#bank tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:10px 12px;border-bottom:1px solid var(--line)}#bank tbody tr:last-child{border-bottom:0}#bank td{display:block;text-align:left;border:0;padding:8px 0}#bank td::before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}#bank td.bank-name,#bank td.bank-items,#bank td.actions{grid-column:1/-1}}
 @media(max-width:380px){#bank .bank-inputs,#bank .bank-stats{grid-template-columns:1fr}#bank tbody tr{grid-template-columns:1fr}}
+/* Read-only business analysis, using the shared ledger's transaction data. */
+#analysis .analysis-panel{margin-top:18px}#analysis .analysis-stats{margin-top:18px;margin-bottom:0}#analysis .analysis-stats .stat strong{color:var(--text)}#analysis .analysis-stats .stat:nth-child(2) strong{color:var(--accent)}#analysis .analysis-stats .stat strong.negative{color:var(--danger)}#analysis .analysis-stats .stat:nth-child(7) strong{color:var(--warn)}
+#analysis .analysis-controls{justify-content:space-between;align-items:end}#analysis .analysis-controls>div:first-child{min-width:190px}#analysis .analysis-controls select{min-height:42px}#analysis .analysis-split{display:grid;grid-template-columns:1fr 1fr;gap:18px}#analysis .analysis-split>.panel{min-width:0}
+#analysis .analysis-ranks{display:grid;gap:12px}#analysis .analysis-row{min-width:0;border:1px solid var(--line);border-radius:6px;padding:12px;background:#0b1515}#analysis .analysis-row-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}#analysis .analysis-row-head strong{overflow-wrap:anywhere;min-width:0}#analysis .analysis-value{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}#analysis .analysis-bar{height:6px;background:var(--panel2);border-radius:2px;margin:8px 0;overflow:hidden}#analysis .analysis-bar span{display:block;height:100%;background:var(--accent);border-radius:2px}#analysis .analysis-meta{color:var(--muted);font-size:13px;overflow-wrap:anywhere}#analysis .analysis-divider{border-top:1px solid var(--line);margin:24px 0}#analysis .analysis-ideas{display:grid;gap:10px}#analysis .analysis-idea{border-left:3px solid var(--accent);background:#0b1515;padding:12px 15px;border-radius:0 6px 6px 0}#analysis .analysis-idea strong{display:block;margin-bottom:5px}#analysis .analysis-idea p{color:var(--muted);font-size:14px}#analysis .analysis-empty{color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:6px}#analysis .notice:empty{display:none}
+@media(max-width:780px){#analysis .analysis-split{grid-template-columns:1fr;gap:0}}@media(max-width:400px){#analysis .analysis-stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -103,7 +108,7 @@ nav{flex-wrap:wrap}
 </form><button id="backToLogin" class="btn ghost" type="button">Back to sign in</button>
 </section><div id="app" hidden>
 <section class="hero"><div class="eyebrow">NANCHON // BUSINESS MANAGEMENT</div><h2 id="pageTitle">Voodoo Business Ledger Entry</h2><p id="pageSub">Enter each account’s details individually. Select the payment deadline; the balance is calculated automatically.</p></section>
-<nav role="tablist" aria-label="Ledger pages"><button id="entryTab" role="tab" aria-controls="entry" aria-selected="true">Data entry</button><button id="recordsTab" role="tab" aria-controls="records" aria-selected="false">Business Records <span id="count" class="counter">0</span></button><button id="bankTab" role="tab" aria-controls="bank" aria-selected="false">Bank Records</button></nav>
+<nav role="tablist" aria-label="Ledger pages"><button id="entryTab" role="tab" aria-controls="entry" aria-selected="true">Data entry</button><button id="recordsTab" role="tab" aria-controls="records" aria-selected="false">Business Records <span id="count" class="counter">0</span></button><button id="bankTab" role="tab" aria-controls="bank" aria-selected="false">Bank Records</button><button id="analysisTab" role="tab" aria-controls="analysis" aria-selected="false">Business Analysis</button></nav>
 <section id="entry" role="tabpanel" aria-labelledby="entryTab" class="columns">
 <div class="panel"><h3 id="formTitle">Business transaction details</h3><p class="sub">Net Purchases and notes are optional. Choose a payment deadline or enter your own date.</p>
 <form id="entryForm">
@@ -145,6 +150,40 @@ nav{flex-wrap:wrap}
 <div class="toolbar"><input type="search" class="search" id="bankSearch" aria-label="Search bank records" placeholder="Search name or items…"><div class="buttons"><button class="btn secondary" id="bankRefresh" type="button">Refresh</button><button class="btn secondary" id="bankExport" type="button" disabled>Export CSV</button></div></div>
 <div class="tablewrap"><table aria-label="Bank custody records"><thead><tr><th>Name</th><th class="numeric">Amount held</th><th class="numeric">Out of pocket</th><th>Communal items / notes</th><th>Actions</th></tr></thead><tbody id="bankRows"></tbody></table><div class="empty" id="bankEmpty"><strong>Bank records not loaded</strong><span>Refresh to load current holdings.</span></div></div>
 <div class="footer"><span id="bankShowing">—</span><span>Totals include all custodians, not just search results.</span></div><p id="bankListMessage" class="notice" role="status" aria-live="polite"></p></div></section>
+<section id="analysis" role="tabpanel" aria-labelledby="analysisTab" hidden>
+  <div class="panel analysis-overview">
+    <div class="eyebrow">BUSINESS INTELLIGENCE // LIVE LEDGER</div>
+    <h3>Business performance report</h3>
+    <p class="muted">Sales, cash flow, expenditure and opportunities based on your shared transaction records. Bank custody balances are not counted as revenue.</p>
+    <div class="toolbar analysis-controls"><div><label for="analysisPeriod">Transaction period</label><select id="analysisPeriod"><option value="all">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="year">This year</option></select></div><div class="buttons"><button type="button" class="btn secondary" id="analysisRefresh">Refresh analysis</button></div></div>
+    <p id="analysisStatus" class="notice" role="status" aria-live="polite"></p>
+    <p id="analysisScope" class="muted"></p>
+    <div class="stats analysis-stats">
+      <div class="stat"><small>Revenue booked</small><strong id="analysisRevenue">—</strong></div>
+      <div class="stat"><small>Cash received</small><strong id="analysisReceived">—</strong></div>
+      <div class="stat"><small>Cash paid out</small><strong id="analysisSpent">—</strong></div>
+      <div class="stat"><small>Net cash movement</small><strong id="analysisNet">—</strong></div>
+      <div class="stat"><small>Outstanding incoming</small><strong id="analysisReceivable">—</strong></div>
+      <div class="stat"><small>Outstanding outgoing</small><strong id="analysisPayable">—</strong></div>
+      <div class="stat"><small>Overdue incoming</small><strong id="analysisOverdue">—</strong></div>
+      <div class="stat"><small>Transactions</small><strong id="analysisCount">—</strong></div>
+    </div>
+  </div>
+  <div class="panel analysis-panel"><div class="eyebrow">01 // MARKET INTELLIGENCE</div><h3>Most lucrative ventures</h3><p class="sub">Ranked by cash received. Transactions are grouped by Property when specified, otherwise Account. Net cash is receipts minus payments recorded in that group, not a verified profit margin.</p>
+    <div id="analysisVentures" class="analysis-ranks"></div>
+  </div>
+  <div class="panel analysis-panel"><div class="eyebrow">02 // PRODUCTS &amp; DEMAND</div><h3>Best sales items</h3><p class="sub">Incoming Net Purchases by purchase category. Booked sales include unpaid amounts. Unit counts include only recorded quantities; orders with several daemon types are counted once in category totals.</p>
+    <div id="analysisProducts" class="analysis-ranks"></div>
+    <div class="analysis-divider"></div><h3>Daemon type demand</h3><p class="sub">Ranked by number of incoming orders mentioning each type. An order can mention several types, so these counts overlap. No revenue or quantities are assigned to individual types without a recorded breakdown.</p>
+    <div id="analysisTypes" class="analysis-ranks"></div>
+  </div>
+  <div class="analysis-split">
+    <div class="panel analysis-panel"><div class="eyebrow">03 // RELATIONSHIPS</div><h3>Top customer affiliations</h3><p class="sub">Ranked by paid incoming revenue, with order counts and outstanding balances.</p><div id="analysisAffiliations" class="analysis-ranks"></div></div>
+    <div class="panel analysis-panel"><div class="eyebrow">04 // EXPENDITURE</div><h3>Largest expenses</h3><p class="sub">Ranked by actual outgoing payments, grouped using the same venture rule.</p><div id="analysisExpenses" class="analysis-ranks"></div></div>
+  </div>
+  <div class="panel analysis-panel"><div class="eyebrow">05 // CASH FLOW</div><h3>Monthly transaction activity</h3><p class="sub">Total payment activity (received plus paid out), grouped by the transaction's entered date. The ledger does not record individual payment dates.</p><div id="analysisMonths" class="analysis-ranks"></div></div>
+  <div class="panel analysis-panel"><div class="eyebrow">06 // STRATEGIC OUTLOOK</div><h3>Business opportunities</h3><p class="sub">Automatically generated suggestions based on the selected period. These are leads to investigate, not guaranteed forecasts.</p><div id="analysisIdeas" class="analysis-ideas"></div></div>
+</section>
 </div></main>
 <footer class="shell">Voodoo Business - Shared central database · Authorized access only. Export a CSV for an independent copy.</footer>
 <script>
@@ -211,16 +250,16 @@ async function loadRecords(){
       if(page.length<pageSize)break;
     }
     if(!all.every(validRecord))throw Error('The database returned invalid records.');
-    records=all;render();storageState(true,'Central database connected');
+    records=all;analysisLoadedAt=new Date();render();storageState(true,'Central database connected');
   }finally{loading=false;$('refresh').disabled=false;}
 }
 function showLogin(msg=''){
-  session=null;records=[];editing=null;$('app').hidden=true;$('register').hidden=true;$('login').hidden=false;$('signOut').hidden=true;
+  session=null;records=[];editing=null;analysisLoadedAt=null;$('analysisPeriod').value='all';message('analysisStatus','');$('app').hidden=true;$('register').hidden=true;$('login').hidden=false;$('signOut').hidden=true;
   resetForm();render();bankRecords=[];bankReady=false;$('bankSearch').value='';resetBankForm();renderBank();message('bankListMessage','');storageState(false,'Not connected');message('loginMessage',msg,!!msg);
 }
 function setBusy(value){busy=value;$('submit').disabled=value;$('resetButton').disabled=value;$('signOut').disabled=value;document.querySelectorAll('td.actions button').forEach(b=>b.disabled=value);$('bankSave').disabled=value||!bankReady;$('bankClear').disabled=value;$('bankRefresh').disabled=value;$('bankExport').disabled=value||!bankReady;}
 function message(target,msg,error=false){$(target).textContent=msg;$(target).classList.toggle('error',error);}
-function view(name){const isEntry=name==='entry',isBank=name==='bank';$('entry').hidden=!isEntry;$('records').hidden=name!=='records';$('bank').hidden=!isBank;$('entryTab').setAttribute('aria-selected',String(isEntry));$('recordsTab').setAttribute('aria-selected',String(name==='records'));$('bankTab').setAttribute('aria-selected',String(isBank));$('pageTitle').textContent=isEntry?(editing?'Edit business record':'Voodoo Business Ledger Entry'):isBank?'Voodoo Bank Records':'Voodoo Business Records';$('pageSub').textContent=isEntry?'Enter each account’s details individually. Select the payment deadline; the balance is calculated automatically.':isBank?'Track communal money and property in members’ possession, and personal spending on behalf of the group.':'Review accounts, track balances and export your ledger.';if(name==='records')render();if(isBank){renderBank();void loadBank();}}
+function view(name){const isEntry=name==='entry',isBank=name==='bank',isAnalysis=name==='analysis';$('analysis').hidden=!isAnalysis;$('analysisTab').setAttribute('aria-selected',String(isAnalysis));$('entry').hidden=!isEntry;$('records').hidden=name!=='records';$('bank').hidden=!isBank;$('entryTab').setAttribute('aria-selected',String(isEntry));$('recordsTab').setAttribute('aria-selected',String(name==='records'));$('bankTab').setAttribute('aria-selected',String(isBank));$('pageTitle').textContent=isEntry?(editing?'Edit business record':'Voodoo Business Ledger Entry'):isBank?'Voodoo Bank Records':isAnalysis?'Voodoo Business Analysis':'Voodoo Business Records';$('pageSub').textContent=isEntry?'Enter each account’s details individually. Select the payment deadline; the balance is calculated automatically.':isBank?'Track communal money and property in members’ possession, and personal spending on behalf of the group.':isAnalysis?'Review performance, identify top sales and uncover business opportunities.':'Review accounts, track balances and export your ledger.';if(isAnalysis)renderAnalysis();if(name==='records')render();if(isBank){renderBank();void loadBank();}}
 function transactionDirection(){return $('outgoing').checked?'outgoing':'incoming';}
 function directionLabel(r){return r.direction==='outgoing'?'Outgoing':'Incoming';}
 function signedCash(r){return r.direction==='outgoing'?-r.paid:r.paid;}
@@ -230,7 +269,7 @@ function resetForm(){editing=null;$('entryForm').reset();$('daemonDropdown').ope
 function makeCell(tr,value,cls=''){const td=document.createElement('td');td.textContent=value;td.className=cls;td.dataset.label=document.querySelectorAll('#records th')[tr.children.length]?.textContent||'';tr.append(td);return td;}
 function action(text,cls,handler,aria){const b=document.createElement('button');b.type='button';b.disabled=busy;b.className='mini '+cls;b.textContent=text;b.setAttribute('aria-label',aria);b.addEventListener('click',handler);return b;}
 function render(){const query=$('search').value.trim().toLowerCase();const filtered=records.filter(r=>[r.account,r.property,r.direction,r.affiliation,r.date,r.notes,netRecordText(r),termLabels[paymentTermFor(r)]].some(x=>x.toLowerCase().includes(query)));$('count').textContent=records.length;$('totalCount').textContent=records.length;const totals=ledgerTotals(records);for(const [id,value] of Object.entries({receivedTotal:totals.received,spentTotal:totals.spent,receivableTotal:totals.receivable,payableTotal:totals.payable,incomingCost:totals.incomingCost,outgoingCost:totals.outgoingCost,netCash:totals.net,projectedBalance:totals.projected})){const el=$(id);el.textContent=money(value);el.classList.toggle('negative',value<0);}$('rows').replaceChildren();for(const r of filtered){const tr=document.createElement('tr');makeCell(tr,directionLabel(r),'direction-tag '+(r.direction==='outgoing'?'outflow':'inflow'));makeCell(tr,dateLabel(r.date));makeCell(tr,r.account);makeCell(tr,r.property);makeCell(tr,netRecordText(r),'net-record');makeCell(tr,money(r.cost),'numeric');makeCell(tr,money(r.paid),'numeric');makeCell(tr,r.affiliation);makeCell(tr,money(balance(r)),'numeric '+(balance(r)<=0?'paid':''));makeCell(tr,money(signedCash(r)),'numeric '+(r.direction==='outgoing'?'outflow':'inflow'));makeCell(tr,dateLabel(r.due_date||due(r.date))+'\n'+termLabels[paymentTermFor(r)],'due '+(balance(r)>0&&(r.due_date||due(r.date))<today()?'overdue':''));makeCell(tr,r.notes||'—','record-notes');const td=makeCell(tr,'','actions');td.append(action('Edit','',()=>edit(r.id),'Edit '+r.account),action('Delete','danger',()=>remove(r.id),'Delete '+r.account));$('rows').append(tr);}
-$('empty').hidden=filtered.length>0;$('empty').querySelector('strong').textContent=records.length?'No matching records':'No records yet';$('empty').querySelector('span').textContent=records.length?'Try a different search.':'Save a business transaction on the data entry page to get started.';$('showing').textContent=filtered.length+' of '+records.length+' records';}
+$('empty').hidden=filtered.length>0;$('empty').querySelector('strong').textContent=records.length?'No matching records':'No records yet';$('empty').querySelector('span').textContent=records.length?'Try a different search.':'Save a business transaction on the data entry page to get started.';$('showing').textContent=filtered.length+' of '+records.length+' records';renderAnalysis();}
 function edit(id){const r=records.find(x=>x.id===id);if(!r)return;editing=id;$('date').value=r.date;$('account').value=r.account;$('property').value=r.property;$('netQuantity').value=r.net_quantity??'';$('netPurchase').value=r.net_purchase??'';$('daemonAge').value=r.daemon_age??'';$('netDetails').value=r.net_details||'';document.querySelectorAll('input[name=daemonType]').forEach(el=>el.checked=(r.daemon_types||[]).includes(el.value));$('daemonDropdown').open=false;$('incoming').checked=r.direction==='incoming';$('outgoing').checked=r.direction==='outgoing';$('cost').value=(r.cost/100).toFixed(2);$('paid').value=(r.paid/100).toFixed(2);$('affiliation').value=r.affiliation;$('notes').value=r.notes;$('dueTerm').value=paymentTermFor(r);$('dueDate').value=r.due_date;$('formTitle').textContent='Edit business transaction details';$('submit').textContent='Update record';$('resetButton').textContent='Cancel edit';message('message','');preview();view('entry');$('account').focus();}
 async function remove(id){if(busy||loading)return;const r=records.find(x=>x.id===id);if(!r||!confirm('Delete the record for '+r.account+' from the shared database? This cannot be undone.'))return;
   setBusy(true);try{const affected=await api('payment_records?id=eq.'+encodeURIComponent(id),'DELETE',undefined,{Prefer:'return=representation'});if(!affected||!affected.length)throw Error('Record no longer exists or access was denied.');
@@ -291,6 +330,64 @@ $('bankForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||lo
 async function removeBank(id){if(busy||loading||!bankReady)return;const r=bankRecords.find(x=>x.id===id);if(!r||!confirm('Delete the bank record for '+r.name+'? This removes the custody record from the shared database.'))return;setBusy(true);try{const removed=await api('bank_records?id=eq.'+encodeURIComponent(id),'DELETE',undefined,{Prefer:'return=representation'});if(removed?.length!==1)throw Error('Record no longer exists or access was denied.');bankRecords=bankRecords.filter(x=>x.id!==id);if(bankEditing===id)resetBankForm();message('bankListMessage','Bank record removed.');}catch(e){message('bankListMessage',e.message,true);}finally{setBusy(false);renderBank();}}
 function exportBank(){if(!bankReady||busy)return;const data=[['Name','Amount Held','Out of Pocket','Communal Items / Notes'],...bankRecords.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(r=>[r.name,(r.amount_held/100).toFixed(2),(r.out_of_pocket/100).toFixed(2),r.items])];const blob=new Blob(['\uFEFF'+data.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='voodoo-bank-records-'+today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 $('bankTab').addEventListener('click',()=>{if(!busy&&!loading)view('bank');});$('bankClear').addEventListener('click',()=>{if(!busy)resetBankForm();});$('bankRefresh').addEventListener('click',loadBank);$('bankSearch').addEventListener('input',renderBank);$('bankExport').addEventListener('click',exportBank);
+/* All analysis is derived from the authenticated payment_records snapshot. */
+let analysisLoadedAt=null;
+function analysisLabel(v,fallback){const s=String(v??'').trim();return s&&!/^n\/?a$|^none$|^unknown$/i.test(s)?s:fallback;}
+function analysisVenture(r){const p=analysisLabel(r.property,'');return p?{key:'property:'+p.toLowerCase(),label:p+' (property)'}:{key:'account:'+r.account.trim().toLowerCase(),label:analysisLabel(r.account,'Unspecified account')+' (account)'};}
+function analysisGroup(map,key,label){if(!map.has(key))map.set(key,{label,incoming:0,outgoing:0,booked:0,received:0,spent:0,receivable:0,payable:0,units:0,quantityMissing:0});return map.get(key);}
+function analysisAccumulate(g,r){if(r.direction==='incoming'){g.incoming++;g.booked+=r.cost;g.received+=r.paid;g.receivable+=Math.max(0,balance(r));}else{g.outgoing++;g.spent+=r.paid;g.payable+=Math.max(0,balance(r));}return g;}
+function analysisSorted(map,metric,filter=()=>true){return [...map.values()].filter(filter).sort((a,b)=>metric(b)-metric(a)||a.label.localeCompare(b.label));}
+function analysisFilter(list,period,now=today()){if(period==='all'||!['30','90','year'].includes(period))return [...list];const date=new Date(now+'T00:00:00Z');let start;if(period==='year')start=now.slice(0,4)+'-01-01';else{date.setUTCDate(date.getUTCDate()-Number(period)+1);start=date.toISOString().slice(0,10);}return list.filter(r=>r.date>=start&&r.date<=now);}
+function buildAnalysis(list,now=today()){
+  const ventures=new Map(),products=new Map(),affiliations=new Map(),months=new Map(),types=new Map();let overdue=0,overdueCount=0,unclassified=0;
+  for(const r of list){const v=analysisVenture(r);analysisAccumulate(analysisGroup(ventures,v.key,v.label),r);const month=r.date.slice(0,7);analysisAccumulate(analysisGroup(months,month,month),r);
+    if(r.direction!=='incoming')continue;
+    if(r.due_date<now&&balance(r)>0){overdue+=balance(r);overdueCount++;}
+    const affiliation=analysisLabel(r.affiliation,'Unknown / unaffiliated');analysisAccumulate(analysisGroup(affiliations,affiliation.toLowerCase(),affiliation),r);
+    const purchase=r.net_purchase;
+    if(purchase){const g=analysisAccumulate(analysisGroup(products,purchase.toLowerCase(),purchase),r);if(Number.isInteger(r.net_quantity)&&r.net_quantity>0)g.units+=r.net_quantity;else g.quantityMissing++;}
+    else unclassified++;
+    for(const type of new Set(r.daemon_types||[])){types.set(type,(types.get(type)||0)+1);}
+  }
+  const totals=ledgerTotals(list);
+  return {totals,overdue,overdueCount,unclassified,ventures:analysisSorted(ventures,g=>g.received,g=>g.incoming>0),products:analysisSorted(products,g=>g.booked),affiliations:analysisSorted(affiliations,g=>g.received),expenses:analysisSorted(ventures,g=>g.spent,g=>g.outgoing>0),months:[...months.values()].sort((a,b)=>b.label.localeCompare(a.label)),types:[...types.entries()].map(([label,count])=>({label,count})).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label))};
+}
+function analysisSuggestions(a,n){
+  if(!n)return [['Build your baseline','Add business sales and expense records to unlock suggestions. Record Property consistently and use Net Purchases for product sales.']];
+  const ideas=[],v=a.ventures[0],p=a.products[0],t=a.types[0],partner=a.affiliations.find(g=>g.label!=='Unknown / unaffiliated'&&g.label!=='No Affiliation');
+  if(v?.received>0)ideas.push(['Develop the strongest recorded revenue source',v.label+' brought in '+money(v.received)+' across '+v.incoming+' incoming transaction(s). '+(v.incoming>=2?'Explore repeat orders, service agreements or additional capacity.':'Validate repeat demand before expanding.')+' Check related costs before committing resources.']);
+  if(p?.booked>0)ideas.push(['Prioritize proven product demand',p.label+' leads booked Net sales at '+money(p.booked)+' across '+p.incoming+' order(s). '+(p.incoming>=2?'Consider stocking or crafting for repeat demand.':'Test demand with a small follow-up offer.')+' '+money(p.receivable)+' remains unpaid.']);
+  if(t)ideas.push(['Investigate daemon demand',t.label+' appears in '+t.count+' incoming order(s). Consider targeted listings or bundles, while confirming quantities and demand for each type.']);
+  if(partner?.received>0)ideas.push(['Strengthen customer relationships',partner.label+' generated '+money(partner.received)+' in recorded receipts. Consider repeat-business offers or service agreements; make sure terms cover expenses.']);
+  if(a.overdue>0)ideas.push(['Follow up on overdue payments',money(a.overdue)+' is overdue across '+a.overdueCount+' incoming transaction(s). Recover outstanding balances before relying on them for new commitments.']);
+  if(a.totals.net<0)ideas.push(['Review cash outflows','Payments exceed receipts by '+money(-a.totals.net)+' in this period. Review the largest expense groups and confirm whether related revenue has been collected.']);
+  else if(a.totals.payable>0)ideas.push(['Plan for outstanding commitments',money(a.totals.payable)+' remains payable. Reserve funds for existing obligations before expanding.']);
+  if(a.unclassified>0)ideas.push(['Improve product tracking',a.unclassified+' incoming transaction(s) do not have a Net Purchase category. Use the Net fields for applicable sales and consistent Property labels for other ventures; the ledger cannot infer items from free-form notes.']);
+  if(n<5)ideas.push(['Small sample — gather more evidence','The selected period contains only '+n+' transaction(s). Treat rankings as provisional and recheck as more records are entered.']);
+  if(!ideas.length)ideas.push(['Collect more comparable data','Track additional sales, item quantities and associated expenses to identify opportunities.']);
+  return ideas;
+}
+function analysisElement(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
+function analysisRank(container,rows,metric,format,detail,empty){const root=$(container);root.replaceChildren();if(!rows.length){root.append(analysisElement('p','analysis-empty',empty));return;}const peak=rows.reduce((max,row)=>Math.max(max,metric(row)),1);for(const r of rows){const value=metric(r),row=analysisElement('div','analysis-row'),head=analysisElement('div','analysis-row-head');head.append(analysisElement('strong','',r.label),analysisElement('span','analysis-value',format(value)));row.append(head);const track=analysisElement('div','analysis-bar'),fill=analysisElement('span');track.setAttribute('aria-hidden','true');fill.setAttribute('style','width:'+Math.max(0,Math.min(100,100*value/peak))+'%');track.append(fill);row.append(track,analysisElement('p','analysis-meta',detail(r)));root.append(row);}}
+function renderAnalysis(){
+  const list=analysisFilter(records,$('analysisPeriod').value),a=buildAnalysis(list),t=a.totals;
+  const metrics={analysisRevenue:t.incomingCost,analysisReceived:t.received,analysisSpent:t.spent,analysisNet:t.net,analysisReceivable:t.receivable,analysisPayable:t.payable,analysisOverdue:a.overdue};
+  for(const [id,value] of Object.entries(metrics)){$(id).textContent=analysisLoadedAt?money(value):'—';$(id).classList.toggle('negative',value<0);}
+  $('analysisCount').textContent=analysisLoadedAt?String(list.length):'—';
+  $('analysisScope').textContent=analysisLoadedAt?list.length+' of '+records.length+' records · Database snapshot: '+analysisLoadedAt.toLocaleString():'Sign in to load the shared ledger.';
+  analysisRank('analysisVentures',a.ventures,g=>g.received,money,g=>'Booked '+money(g.booked)+' · '+g.incoming+' incoming / '+g.outgoing+' outgoing · Paid expenses '+money(g.spent)+' · Net cash '+money(g.received-g.spent)+' · Outstanding '+money(g.receivable),'No incoming transactions in this period.');
+  analysisRank('analysisProducts',a.products,g=>g.booked,money,g=>g.incoming+' order(s) · '+g.units+' known units'+(g.quantityMissing?' ('+g.quantityMissing+' without quantity)':'')+' · Received '+money(g.received)+' · Outstanding '+money(g.receivable),'No categorized incoming Net Purchases in this period.');
+  analysisRank('analysisTypes',a.types,g=>g.count,n=>n+' '+(n===1?'order':'orders'),g=>'Order mentions; not individual daemon units.','No daemon types recorded on incoming orders.');
+  analysisRank('analysisAffiliations',a.affiliations,g=>g.received,money,g=>g.incoming+' incoming transaction(s) · Booked '+money(g.booked)+' · Outstanding '+money(g.receivable),'No incoming customer affiliations in this period.');
+  analysisRank('analysisExpenses',a.expenses,g=>g.spent,money,g=>g.outgoing+' outgoing transaction(s) · Still payable '+money(g.payable),'No outgoing transactions in this period.');
+  analysisRank('analysisMonths',a.months,g=>g.received+g.spent,money,g=>'Received '+money(g.received)+' · Paid out '+money(g.spent)+' · Net '+money(g.received-g.spent)+' · '+(g.incoming+g.outgoing)+' transaction(s)','No transaction activity in this period.');
+  const root=$('analysisIdeas');root.replaceChildren();if(analysisLoadedAt)for(const [title,body] of analysisSuggestions(a,list.length)){const card=analysisElement('div','analysis-idea');card.append(analysisElement('strong','',title),analysisElement('p','',body));root.append(card);}
+}
+async function refreshAnalysis(){if(!session||busy||loading)return;$('analysisRefresh').disabled=true;message('analysisStatus','Refreshing from shared database…');try{await loadRecords();message('analysisStatus','Analysis refreshed.');}catch(e){message('analysisStatus','Refresh failed; showing last loaded snapshot. '+e.message,true);}finally{$('analysisRefresh').disabled=false;}}
+$('analysisPeriod').addEventListener('change',renderAnalysis);
+$('analysisRefresh').addEventListener('click',refreshAnalysis);
+$('analysisTab').addEventListener('click',()=>{if(!busy&&!loading){view('analysis');void refreshAnalysis();}});
+
 showLogin();if(!configured){$('loginButton').disabled=true;$('openRegistration').disabled=true;message('loginMessage','Database setup required. Follow the repository README to configure the Supabase project URL and publishable key.',true);}
 </script>
 </body>
